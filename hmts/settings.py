@@ -5,6 +5,9 @@ from pathlib import Path
 import mongoengine
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+CSRF_TRUSTED_ORIGINS = [
+    "https://hmts.onrender.com"
+]
 
 SECRET_KEY = "django-insecure-hmts-demo-key-change-me-in-production"
 DEBUG = True
