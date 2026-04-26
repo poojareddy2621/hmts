@@ -1,0 +1,14 @@
+<div class="sidebar">
+  <h2>🏥 HMTS</h2><span class="role-tag">Admin Panel</span>
+  <nav>
+    <a href="{% url 'admin_dashboard' %}">📊 Dashboard</a>
+    <a href="{% url 'admin_staff' %}">👨‍⚕️ Staff Management</a>
+    <a href="{% url 'admin_patients' %}">🧑 Patients</a>
+    <a href="{% url 'admin_appointments' %}">📅 Appointments</a>
+    <a href="{% url 'admin_billing' %}">💳 Billing & Finance</a>
+    <a href="{% url 'admin_reports' %}">📈 Reports & Analytics</a>
+    <a href="{% url 'admin_messages' %}">✉️ Messages</a>
+    <a href="{% url 'profile' %}">👤 My Profile</a>
+  </nav>
+  <div class="logout"><a href="{% url 'logout' %}">🚪 Logout</a></div>
+</div>

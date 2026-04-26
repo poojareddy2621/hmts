@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load hmts_extras %}
+{% block heading %}Billing & Finance{% endblock %}
+{% block sidebar %}{% include "_sidebar_admin.html" %}{% endblock %}
+{% block content %}
+<div class="stat-grid">
+  <div class="stat info"><div class="label">Total billed</div><div class="value">{{ total|inr }}</div></div>
+  <div class="stat success"><div class="label">Collected</div><div class="value">{{ paid|inr }}</div></div>
+  <div class="stat danger"><div class="label">Outstanding</div><div class="value">{{ outstanding|inr }}</div></div>
+</div>
+
+<div class="card">
+  <h2>All invoices (amounts in INR)</h2>
+  <table>
+    <thead><tr><th>Invoice</th><th>Patient</th><th>Total</th><th>Paid</th><th>Status</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for b in bills %}
+      <tr>
+        <td><strong>{{ b.invoice_no }}</strong></td>
+        <td>{{ b.patient_name }}</td>
+        <td>{{ b.total_amount|inr }}</td>
+        <td>{{ b.paid_amount|inr }}</td>
+        <td><span class="badge {% if b.status == 'Paid' %}badge-success{% elif b.status == 'Overdue' %}badge-danger{% elif b.status == 'Partial' %}badge-warning{% else %}badge-muted{% endif %}">{{ b.status }}</span></td>
+        <td class="text-muted">{{ b.bill_date|date:"M d, Y" }}</td>
+      </tr>
+    {% empty %}<tr><td colspan="6" class="empty">No invoices.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

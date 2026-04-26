@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block heading %}Staff Management{% endblock %}
+{% block sidebar %}{% include "_sidebar_admin.html" %}{% endblock %}
+{% block content %}
+
+<div class="card mb-2">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div>
+      <h2 style="margin:0">Add new staff member</h2>
+      <p class="text-muted" style="margin:4px 0 0">Create login credentials for doctors, nurses, receptionists or lab technicians</p>
+    </div>
+    <button class="btn btn-primary" type="button" onclick="document.getElementById('addStaffForm').style.display='block';this.style.display='none';">+ Add Staff</button>
+  </div>
+
+  <form method="post" id="addStaffForm" style="display:none;margin-top:16px;border-top:1px solid #e5e7eb;padding-top:16px">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="add_staff">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+      <div>
+        <label>Full Name *</label>
+        <input type="text" name="full_name" required placeholder="Dr. John Doe">
+      </div>
+      <div>
+        <label>Username *</label>
+        <input type="text" name="username" required placeholder="john.doe">
+      </div>
+      <div>
+        <label>Password *</label>
+        <input type="text" name="password" required placeholder="set a password">
+      </div>
+      <div>
+        <label>Role *</label>
+        <select name="role" required onchange="toggleRoleFields(this.value)">
+          <option value="">-- Select role --</option>
+          <option value="doctor">Doctor</option>
+          <option value="nurse">Nurse</option>
+          <option value="receptionist">Receptionist</option>
+          <option value="lab_tech">Lab Technician</option>
+          <!--<option value="admin">Admin</option>-->
+        </select>
+      </div>
+      <div>
+        <label>Email</label>
+        <input type="email" name="email" placeholder="name@hospital.com">
+      </div>
+      <div>
+        <label>Phone</label>
+        <input type="text" name="phone" placeholder="+91-XXXXXXXXXX">
+      </div>
+      <div>
+        <label>Department</label>
+        <input type="text" name="department" placeholder="Cardiology, ICU, etc.">
+      </div>
+      <div id="fieldSpec">
+        <label>Specialization (Doctors)</label>
+        <input type="text" name="specialization" placeholder="Cardiologist">
+      </div>
+      <div id="fieldShift">
+        <label>Shift (Nurses)</label>
+        <select name="shift">
+          <option value="">-- none --</option>
+          <option>Morning</option>
+          <option>Evening</option>
+          <option>Night</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:8px">
+      <button class="btn btn-success" type="submit">Save Staff</button>
+      <button class="btn" type="button" onclick="document.getElementById('addStaffForm').style.display='none';document.querySelector('[onclick*=addStaffForm]').style.display='inline-block';">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h2>All staff members</h2>
+  <p class="text-muted mb-2">Click <strong>Toggle</strong> to mark a staff member Available or Off-duty. Off-duty doctors are hidden from patient online booking and reception scheduling.</p>
+  <table>
+    <thead><tr><th>Name</th><th>Role</th><th>Department</th><th>Email</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+    {% for s in staff %}
+      <tr>
+        <td><strong>{{ s.full_name }}</strong><br><span class="text-muted" style="font-size:0.78rem">@{{ s.username }}</span></td>
+        <td><span class="badge badge-info">{{ s.role|capfirst }}</span></td>
+        <td>{{ s.department|default:"—" }}{% if s.specialization %} · {{ s.specialization }}{% endif %}{% if s.shift %} · {{ s.shift }} shift{% endif %}</td>
+        <td>{{ s.email|default:"—" }}</td><td>{{ s.phone|default:"—" }}</td>
+        <td><span class="badge {% if s.available %}badge-success{% else %}badge-muted{% endif %}">
+          {% if s.available %}Available{% else %}Off-duty{% endif %}</span></td>
+        <td style="white-space:nowrap">
+          <form method="post" style="display:inline">{% csrf_token %}
+            <input type="hidden" name="action" value="toggle_available">
+            <input type="hidden" name="staff_id" value="{{ s.id }}">
+            <button class="btn btn-sm" type="submit">Toggle</button>
+          </form>
+          <form method="post" style="display:inline" onsubmit="return confirm('Remove {{ s.full_name }} from staff?');">{% csrf_token %}
+            <input type="hidden" name="action" value="remove_staff">
+            <input type="hidden" name="staff_id" value="{{ s.id }}">
+            <button class="btn btn-sm btn-danger" type="submit">Remove</button>
+          </form>
+        </td>
+      </tr>
+    {% empty %}<tr><td colspan="7" class="empty">No staff registered.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<script>
+function toggleRoleFields(role) {
+  document.getElementById('fieldSpec').style.opacity  = (role === 'doctor') ? '1' : '0.55';
+  document.getElementById('fieldShift').style.opacity = (role === 'nurse')  ? '1' : '0.55';
+}
+</script>
+{% endblock %}

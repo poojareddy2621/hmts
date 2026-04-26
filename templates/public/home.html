@@ -1,0 +1,73 @@
+{% extends "public/_base_public.html" %}
+{% block title %}MediCare HMTS — Trusted Hospital Care, Smarter Management{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="pub-container hero-grid">
+    <div>
+      <span class="pill">24×7 Emergency · NABH-ready workflow</span>
+      <h1>Better care, powered by a smarter hospital system.</h1>
+      <p class="lede">MediCare HMTS connects patients, doctors, nurses, lab technicians, and administrators on one secure platform — from appointment booking to billing in INR.</p>
+      <div class="hero-cta">
+        <a href="{% url 'patient_register' %}" class="btn btn-primary">Book / Register</a>
+        <a href="{% url 'login' %}" class="btn btn-outline">Login to Portal</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>50+</strong><span>Specialist Doctors</span></div>
+        <div><strong>20k+</strong><span>Patients Served</span></div>
+        <div><strong>24/7</strong><span>Emergency Care</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-row"><span>🩺</span><div><b>Online Appointments</b><p>Book any future date — emergencies prioritised.</p></div></div>
+      <div class="hero-card-row"><span>🧪</span><div><b>Lab Results Online</b><p>Track tests from pending → completed in real time.</p></div></div>
+      <div class="hero-card-row"><span>💊</span><div><b>Digital Prescriptions</b><p>Doctors prescribe, pharmacy dispenses, you track.</p></div></div>
+      <div class="hero-card-row"><span>💳</span><div><b>Transparent Billing</b><p>Live invoices in Indian Rupees (₹).</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="pub-container">
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">Comprehensive care, all under one roof.</p>
+    <div class="service-grid">
+      <div class="service-card"><div class="ico">🚑</div><h3>Emergency & Trauma</h3><p>Round-the-clock triage with priority routing for emergency cases.</p></div>
+      <div class="service-card"><div class="ico">❤️</div><h3>Cardiology</h3><p>Modern cath-lab and dedicated cardiac specialists.</p></div>
+      <div class="service-card"><div class="ico">🧠</div><h3>Neurology</h3><p>Stroke care, EEG, and advanced neuro diagnostics.</p></div>
+      <div class="service-card"><div class="ico">🦴</div><h3>Orthopaedics</h3><p>Joint replacements, sports injuries, and rehabilitation.</p></div>
+      <div class="service-card"><div class="ico">👶</div><h3>Paediatrics</h3><p>Compassionate care for children, from newborns to teens.</p></div>
+      <div class="service-card"><div class="ico">🔬</div><h3>Diagnostic Lab</h3><p>NABL-grade lab with online report tracking.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="pub-container two-col">
+    <div>
+      <h2 class="section-title">Why MediCare HMTS?</h2>
+      <ul class="check-list">
+        <li>End-to-end digital workflow — registration to discharge.</li>
+        <li>Role-based portals for patients, doctors, nurses, lab techs, receptionists & admins.</li>
+        <li>Real-time messaging between care team and patients.</li>
+        <li>Emergency-priority appointment queue.</li>
+        <li>Transparent billing in INR (₹) with live invoices.</li>
+      </ul>
+    </div>
+    <div class="quote-card">
+      <p>“The new system cut our patient wait time by 40% and our lab turnaround from a day to a few hours.”</p>
+      <span>— Dr. Anand Rao, Chief Medical Officer</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="pub-container cta-inner">
+    <div>
+      <h2>Ready to experience smarter healthcare?</h2>
+      <p>Register today and book your first consultation online.</p>
+    </div>
+    <a href="{% url 'patient_register' %}" class="btn btn-primary btn-lg">Register as Patient</a>
+  </div>
+</section>
+{% endblock %}

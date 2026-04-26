@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load hmts_extras %}
+{% block heading %}Medication Administration{% endblock %}
+{% block sidebar %}{% include "_sidebar_nurse.html" %}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Active prescriptions</h2>
+  <table>
+    <thead><tr><th>Patient</th><th>Doctor</th><th>Medicines</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for p in prescriptions %}
+      <tr>
+        <td>{{ p.patient_name }}</td><td>{{ p.doctor_name }}</td>
+        <td>{% for m in p.medicines %}<div>• {{ m.name }} — {{ m.dosage }} {{ m.frequency }}</div>{% endfor %}</td>
+        <td class="text-muted">{{ p.created_at|date:"M d" }}</td>
+      </tr>
+    {% empty %}<tr><td colspan="4" class="empty">No prescriptions.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="card">
+  <h2>Pharmacy inventory</h2>
+  <table>
+    <thead><tr><th>Medicine</th><th>Category</th><th>Stock</th><th>Unit price</th><th>Expiry</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for i in inventory %}
+      <tr>
+        <td><strong>{{ i.medicine_name }}</strong></td>
+        <td>{{ i.category }}</td>
+        <td>{{ i.stock_qty }}</td>
+        <td>{{ i.unit_price|inr }}</td>
+        <td>{{ i.expiry_date|date:"M Y" }}</td>
+        <td>{% if i.stock_qty <= i.reorder_level %}<span class="badge badge-danger">Low stock</span>
+            {% else %}<span class="badge badge-success">OK</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

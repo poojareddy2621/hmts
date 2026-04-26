@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block heading %}Reports & Logs{% endblock %}
+{% block sidebar %}{% include "_sidebar_receptionist.html" %}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Activity log</h2>
+  <table>
+    <thead><tr><th>Time</th><th>Actor</th><th>Role</th><th>Action</th><th>Target</th></tr></thead>
+    <tbody>
+    {% for l in logs %}
+      <tr>
+        <td class="text-muted">{{ l.timestamp|date:"M d H:i" }}</td>
+        <td>{{ l.actor }}</td><td>{{ l.actor_role }}</td>
+        <td>{{ l.action }}</td><td>{{ l.target|default:"—" }}</td>
+      </tr>
+    {% empty %}<tr><td colspan="5" class="empty">No activity.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block heading %}Lab Test Queue{% endblock %}
+{% block sidebar %}{% include "_sidebar_lab_tech.html" %}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Pending → In-Progress → Completed</h2>
+  <p class="text-muted mb-2">When a doctor requests a lab test, it lands here. Click <strong>Start</strong> to mark a test In-Progress, then submit the result to mark it Completed. The result is automatically visible to the requesting doctor and the patient.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Patient</th><th>Test</th><th>Requested by</th><th>Requested on</th>
+        <th>Status</th><th>Action / Post result</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for l in labs %}
+      <tr {% if l.status == 'Pending' %}style="background:#fff7ed"{% endif %}>
+        <td><strong>{{ l.patient_name }}</strong></td>
+        <td>{{ l.test_name }}{% if l.notes %}<br><span class="text-muted" style="font-size:0.78rem">{{ l.notes }}</span>{% endif %}</td>
+        <td>{{ l.requested_by }}</td>
+        <td class="text-muted">{{ l.requested_on|date:"M d, H:i" }}</td>
+        <td><span class="badge {% if l.status == 'Completed' %}badge-success{% elif l.status == 'In-Progress' %}badge-info{% else %}badge-warning{% endif %}">{{ l.status }}</span></td>
+        <td>
+          {% if l.status == 'Pending' %}
+            <form method="post" style="display:inline">{% csrf_token %}
+              <input type="hidden" name="action" value="start">
+              <input type="hidden" name="lab_id" value="{{ l.id }}">
+              <button class="btn btn-sm" type="submit">▶ Start</button>
+            </form>
+          {% endif %}
+          {% if l.status != 'Completed' %}
+            <form method="post" style="display:flex;gap:0.25rem;margin-top:0.25rem;flex-wrap:wrap">{% csrf_token %}
+              <input type="hidden" name="action" value="complete">
+              <input type="hidden" name="lab_id" value="{{ l.id }}">
+              <input name="result" placeholder="Result (e.g. WBC 7.2 — normal)" required style="flex:1;min-width:180px;padding:0.25rem">
+              <button class="btn btn-sm" type="submit">✓ Complete</button>
+            </form>
+          {% else %}
+            <div class="text-muted" style="font-size:0.85rem">{{ l.result|default:"—" }}</div>
+          {% endif %}
+        </td>
+      </tr>
+    {% empty %}<tr><td colspan="6" class="empty">Queue empty 🎉</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block heading %}New Prescription{% endblock %}
+{% block sidebar %}{% include "_sidebar_doctor.html" %}{% endblock %}
+{% block content %}
+<div class="card" style="max-width:780px">
+  <h2>Create prescription</h2>
+  <form method="post" class="form" style="max-width:none">
+    {% csrf_token %}
+    <div class="row">
+      <div class="field"><label>Patient *</label>
+        <select name="patient_name" required>
+          <option value="">— select —</option>
+          {% for p in patients %}<option value="{{ p.full_name }}">{{ p.full_name }}</option>{% endfor %}
+        </select></div>
+      <div class="field"><label>Diagnosis</label><input name="diagnosis"></div>
+    </div>
+    <h3 style="margin:1rem 0 0.5rem;font-size:1rem">Medicines</h3>
+    {% for i in "1234" %}
+    <div class="row">
+      <div class="field"><label>Name</label><input name="med_name"></div>
+      <div class="field"><label>Dosage</label><input name="med_dosage" placeholder="e.g. 1 tab"></div>
+      <div class="field"><label>Frequency</label><input name="med_freq" placeholder="e.g. BID"></div>
+      <div class="field"><label>Duration</label><input name="med_duration" placeholder="e.g. 7 days"></div>
+    </div>
+    {% endfor %}
+    <div class="field"><label>Notes</label><textarea name="notes"></textarea></div>
+    <button class="btn" type="submit">Save prescription</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block heading %}Doctor Availability{% endblock %}
+{% block sidebar %}{% include "_sidebar_receptionist.html" %}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Doctors on duty</h2>
+  <table>
+    <thead><tr><th>Doctor</th><th>Specialization</th><th>Department</th><th>Phone</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for d in doctors %}
+      <tr>
+        <td><strong>{{ d.full_name }}</strong><br><span class="text-muted" style="font-size:0.78rem">{{ d.email }}</span></td>
+        <td>{{ d.specialization }}</td>
+        <td>{{ d.department }}</td>
+        <td>{{ d.phone }}</td>
+        <td><span class="badge {% if d.available %}badge-success{% else %}badge-muted{% endif %}">
+          {% if d.available %}Available{% else %}Busy{% endif %}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

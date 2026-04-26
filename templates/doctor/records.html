@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block heading %}Medical Records{% endblock %}
+{% block sidebar %}{% include "_sidebar_doctor.html" %}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Prescriptions I issued</h2>
+  <table>
+    <thead><tr><th>Patient</th><th>Diagnosis</th><th>Medicines</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for p in prescriptions %}
+      <tr>
+        <td>{{ p.patient_name }}</td><td>{{ p.diagnosis|default:"—" }}</td>
+        <td>{% for m in p.medicines %}<div>{{ m.name }} — {{ m.dosage }} {{ m.frequency }} × {{ m.duration }}</div>{% endfor %}</td>
+        <td class="text-muted">{{ p.created_at|date:"M d, Y" }}</td>
+      </tr>
+    {% empty %}<tr><td colspan="4" class="empty">No prescriptions yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="card">
+  <h2>Lab tests I requested</h2>
+  <table>
+    <thead><tr><th>Patient</th><th>Test</th><th>Status</th><th>Result</th><th>Requested</th></tr></thead>
+    <tbody>
+    {% for l in lab_reports %}
+      <tr>
+        <td>{{ l.patient_name }}</td><td>{{ l.test_name }}</td>
+        <td><span class="badge {% if l.status == 'Completed' %}badge-success{% elif l.status == 'In-Progress' %}badge-info{% else %}badge-warning{% endif %}">{{ l.status }}</span></td>
+        <td>{{ l.result|default:"—" }}</td>
+        <td class="text-muted">{{ l.requested_on|date:"M d, Y" }}</td>
+      </tr>
+    {% empty %}<tr><td colspan="5" class="empty">No lab tests.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

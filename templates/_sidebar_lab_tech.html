@@ -1,0 +1,10 @@
+<div class="sidebar">
+  <h2>🏥 HMTS</h2><span class="role-tag">Lab Technician</span>
+  <nav>
+    <a href="{% url 'lab_tech_dashboard' %}">📊 Dashboard</a>
+    <a href="{% url 'lab_queue' %}">🧪 Test Queue</a>
+    <a href="{% url 'lab_messages' %}">✉️ Messages</a>
+    <a href="{% url 'profile' %}">👤 Profile</a>
+  </nav>
+  <div class="logout"><a href="{% url 'logout' %}">🚪 Logout</a></div>
+</div>

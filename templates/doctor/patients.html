@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block heading %}My Patients{% endblock %}
+{% block sidebar %}{% include "_sidebar_doctor.html" %}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Patients under my care</h2>
+  <table>
+    <thead><tr><th>Name</th><th>Age</th><th>Gender</th><th>Blood</th><th>History</th><th>Allergies</th><th>Phone</th></tr></thead>
+    <tbody>
+    {% for p in patients %}
+      <tr>
+        <td><strong>{{ p.full_name }}</strong></td>
+        <td>{{ p.age }}</td><td>{{ p.gender }}</td>
+        <td><span class="badge badge-danger">{{ p.blood_group|default:"?" }}</span></td>
+        <td>{% for h in p.medical_history %}<span class="badge badge-warning">{{ h }}</span> {% empty %}<span class="text-muted">None</span>{% endfor %}</td>
+        <td>{% for a in p.allergies %}<span class="badge badge-info">{{ a }}</span> {% empty %}<span class="text-muted">None</span>{% endfor %}</td>
+        <td>{{ p.phone|default:"—" }}</td>
+      </tr>
+    {% empty %}<tr><td colspan="7" class="empty">No patients assigned.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

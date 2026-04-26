@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><title>HMTS — Login</title>
+{% load static %}<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head><body>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <p style="margin-bottom:.6rem"><a href="{% url 'home' %}" style="font-size:.85rem">← Back to website</a></p>
+    <h1>🏥 HMTS</h1>
+    <p class="subtitle">Hospital Management & Tracking System</p>
+
+    {% if messages %}{% for m in messages %}
+      <div class="alert alert-{{ m.tags|default:'info' }}">{{ m }}</div>
+    {% endfor %}{% endif %}
+
+    <form method="post" class="form">
+      {% csrf_token %}
+      <div class="field"><label>Username</label>
+        <input type="text" name="username" required autofocus></div>
+      <div class="field"><label>Password</label>
+        <input type="password" name="password" required></div>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+    <p class="switch-link">New patient? <a href="{% url 'patient_register' %}">Register here</a></p>
+    <p class="switch-link text-muted" style="font-size:0.78rem;margin-top:1.5rem">
+      Demo: <code>admin/admin123</code>, <code>sarah.johnson/doctor123</code>,
+      <code>alice.brown/nurse123</code>, <code>emma.thompson/reception123</code>,
+      <code>priya.sharma/lab123</code>, <code>john.smith/patient123</code>
+    </p>
+  </div>
+</div></body></html>

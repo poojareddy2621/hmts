@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block heading %}Patient Care{% endblock %}
+{% block sidebar %}{% include "_sidebar_nurse.html" %}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>All admitted patients</h2>
+  <table>
+    <thead><tr><th>Name</th><th>Age</th><th>Gender</th><th>Blood</th><th>Allergies</th><th>Emergency contact</th></tr></thead>
+    <tbody>
+    {% for p in patients %}
+      <tr>
+        <td><strong>{{ p.full_name }}</strong></td>
+        <td>{{ p.age }}</td><td>{{ p.gender }}</td>
+        <td><span class="badge badge-danger">{{ p.blood_group|default:"?" }}</span></td>
+        <td>{% for a in p.allergies %}<span class="badge badge-warning">{{ a }}</span>{% empty %}<span class="text-muted">None</span>{% endfor %}</td>
+        <td>{{ p.emergency_contact|default:"—" }}</td>
+      </tr>
+    {% empty %}<tr><td colspan="6" class="empty">No patients.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+<div class="sidebar">
+  <h2>🏥 HMTS</h2><span class="role-tag">Reception Desk</span>
+  <nav>
+    <a href="{% url 'receptionist_dashboard' %}">📊 Dashboard</a>
+    <a href="{% url 'reception_register' %}">➕ Register Patient</a>
+    <a href="{% url 'reception_appointments' %}">📅 Appointments</a>
+    <a href="{% url 'reception_doctors' %}">👨‍⚕️ Doctor Availability</a>
+    <a href="{% url 'reception_billing' %}">💳 Billing Support</a>
+    <a href="{% url 'reception_logs' %}">📋 Reports & Logs</a>
+    <a href="{% url 'receptionist_messages' %}">✉️ Messages</a>
+    <a href="{% url 'profile' %}">👤 My Profile</a>
+  </nav>
+  <div class="logout"><a href="{% url 'logout' %}">🚪 Logout</a></div>
+</div>

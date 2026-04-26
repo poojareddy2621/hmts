@@ -1,0 +1,13 @@
+<div class="sidebar">
+  <h2>🏥 HMTS</h2><span class="role-tag">Doctor Portal</span>
+  <nav>
+    <a href="{% url 'doctor_dashboard' %}">📊 Dashboard</a>
+    <a href="{% url 'doctor_patients' %}">🧑 My Patients</a>
+    <a href="{% url 'doctor_records' %}">📁 Medical Records</a>
+    <a href="{% url 'doctor_prescribe' %}">💊 New Prescription</a>
+    <a href="{% url 'doctor_labs' %}">🧪 Lab Tests</a>
+    <a href="{% url 'doctor_messages' %}">✉️ Secure Messaging</a>
+    <a href="{% url 'profile' %}">👤 My Profile</a>
+  </nav>
+  <div class="logout"><a href="{% url 'logout' %}">🚪 Logout</a></div>
+</div>

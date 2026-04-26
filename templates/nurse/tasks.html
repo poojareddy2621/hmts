@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block heading %}Tasks & Duties{% endblock %}
+{% block sidebar %}{% include "_sidebar_nurse.html" %}{% endblock %}
+{% block content %}
+<div class="card-row">
+  <div class="card">
+    <h2>Add task</h2>
+    <form method="post" class="form" style="max-width:none">
+      {% csrf_token %}<input type="hidden" name="action" value="create">
+      <div class="field"><label>Title *</label><input name="title" required></div>
+      <div class="field"><label>Patient</label>
+        <select name="patient_name">
+          <option value="">— none / general —</option>
+          {% for p in patients %}<option value="{{ p.full_name }}">{{ p.full_name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="row">
+        <div class="field"><label>Priority</label>
+          <select name="priority"><option>Low</option><option selected>Normal</option><option>High</option><option>Critical</option></select></div>
+      </div>
+      <div class="field"><label>Notes</label><textarea name="notes"></textarea></div>
+      <button class="btn" type="submit">Add</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>My duty list</h2>
+    <table>
+      <thead><tr><th>Title</th><th>Patient</th><th>Priority</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      {% for t in tasks %}
+        <tr>
+          <td>{{ t.title }}</td><td>{{ t.patient_name|default:"—" }}</td>
+          <td><span class="badge {% if t.priority == 'Critical' %}badge-danger{% elif t.priority == 'High' %}badge-warning{% else %}badge-muted{% endif %}">{{ t.priority }}</span></td>
+          <td><span class="badge {% if t.status == 'Completed' %}badge-success{% else %}badge-info{% endif %}">{{ t.status }}</span></td>
+          <td>{% if t.status != 'Completed' %}
+            <form method="post" style="display:inline">{% csrf_token %}
+              <input type="hidden" name="action" value="complete">
+              <input type="hidden" name="task_id" value="{{ t.id }}">
+              <button class="btn btn-sm btn-success" type="submit">Done</button>
+            </form>
+          {% endif %}</td>
+        </tr>
+      {% empty %}<tr><td colspan="5" class="empty">No tasks.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

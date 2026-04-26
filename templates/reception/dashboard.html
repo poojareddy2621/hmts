@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block heading %}Reception Desk{% endblock %}
+{% block sidebar %}{% include "_sidebar_receptionist.html" %}{% endblock %}
+{% block content %}
+<div class="stat-grid">
+  <div class="stat info"><div class="label">Today's appointments</div><div class="value">{{ stat_appts }}</div></div>
+  <div class="stat success"><div class="label">Check-ins today</div><div class="value">{{ stat_checkins }}</div></div>
+  <div class="stat warning"><div class="label">Waiting patients</div><div class="value">{{ stat_waiting }}</div></div>
+  <div class="stat"><div class="label">New registrations</div><div class="value">{{ stat_registrations }}</div></div>
+</div>
+<div class="card-row">
+  <div class="card">
+    <h2>Today's appointments</h2>
+    <table>
+      <thead><tr><th>Time</th><th>Patient</th><th>Doctor</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for a in appointments %}
+        <tr>
+          <td>{{ a.appointment_date|date:"H:i" }}</td>
+          <td>{{ a.patient_name }}</td>
+          <td>{{ a.doctor_name }}</td>
+          <td><span class="badge {% if a.status == 'Completed' %}badge-success{% elif a.status == 'Checked-in' %}badge-info{% elif a.priority == 'Emergency' %}badge-danger{% else %}badge-warning{% endif %}">{{ a.status }}</span></td>
+        </tr>
+      {% empty %}<tr><td colspan="4" class="empty">No appointments today.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Doctor availability</h2>
+    <table>
+      <thead><tr><th>Doctor</th><th>Specialization</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for d in doctors %}
+        <tr>
+          <td><strong>{{ d.full_name }}</strong></td>
+          <td>{{ d.specialization }}</td>
+          <td><span class="badge {% if d.available %}badge-success{% else %}badge-muted{% endif %}">
+            {% if d.available %}Available{% else %}Busy{% endif %}</span></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

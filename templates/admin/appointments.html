@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block heading %}All Appointments{% endblock %}
+{% block sidebar %}{% include "_sidebar_admin.html" %}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Appointments overview</h2>
+  <p class="text-muted mb-2">🚨 <strong>Emergency cases appear at the top.</strong> Admin can view the appointment list and status only — scheduling is handled by reception or by patients online.</p>
+  <table>
+    <thead><tr><th>Patient</th><th>Doctor</th><th>Department</th><th>Date & Time</th><th>Reason</th><th>Priority</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for a in appointments %}
+      <tr {% if a.priority == 'Emergency' %}style="background:#fef2f2"{% endif %}>
+        <td>{% if a.priority == 'Emergency' %}🚨 {% endif %}{{ a.patient_name }}</td>
+        <td>{{ a.doctor_name }}</td>
+        <td>{{ a.department|default:"—" }}</td>
+        <td>{{ a.appointment_date|date:"M d, Y H:i" }}</td>
+        <td>{{ a.reason|default:"—" }}</td>
+        <td><span class="badge {% if a.priority == 'Emergency' %}badge-danger{% elif a.priority == 'Urgent' %}badge-warning{% else %}badge-muted{% endif %}">{{ a.priority }}</span></td>
+        <td><span class="badge {% if a.status == 'Completed' %}badge-success{% elif a.status == 'Cancelled' %}badge-danger{% elif a.status == 'Checked-in' or a.status == 'In-Progress' %}badge-info{% else %}badge-warning{% endif %}">{{ a.status }}</span></td>
+      </tr>
+    {% empty %}<tr><td colspan="7" class="empty">No appointments.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

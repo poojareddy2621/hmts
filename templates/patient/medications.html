@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block heading %}My Medications{% endblock %}
+{% block sidebar %}{% include "_sidebar_patient.html" %}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Active medications & reminders</h2>
+  {% for p in prescriptions %}
+    <div style="padding:1rem;border:1px solid var(--border);border-radius:8px;margin-bottom:1rem">
+      <div class="flex between">
+        <div><strong>Prescribed by {{ p.doctor_name }}</strong>
+          <div class="text-muted" style="font-size:0.85rem">{{ p.created_at|date:"M d, Y" }} · {{ p.diagnosis|default:"" }}</div>
+        </div>
+      </div>
+      <table style="margin-top:0.75rem">
+        <thead><tr><th>Medicine</th><th>Dosage</th><th>Frequency</th><th>Duration</th><th>Reminder</th></tr></thead>
+        <tbody>
+          {% for m in p.medicines %}
+          <tr>
+            <td><strong>{{ m.name }}</strong></td>
+            <td>{{ m.dosage }}</td>
+            <td>{{ m.frequency }}</td>
+            <td>{{ m.duration }}</td>
+            <td><span class="badge badge-info">⏰ Set</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% if p.notes %}<div class="text-muted mt-1">📝 {{ p.notes }}</div>{% endif %}
+    </div>
+  {% empty %}<p class="empty">No active medications.</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block heading %}Doctor Dashboard{% endblock %}
+{% block sidebar %}{% include "_sidebar_doctor.html" %}{% endblock %}
+{% block content %}
+<div class="stat-grid">
+  <div class="stat info"><div class="label">My appointments</div><div class="value">{{ stat_today }}</div></div>
+  <div class="stat success"><div class="label">My patients</div><div class="value">{{ stat_patients }}</div></div>
+  <div class="stat warning"><div class="label">Pending labs</div><div class="value">{{ stat_pending_labs }}</div></div>
+  <div class="stat danger"><div class="label">Unread messages</div><div class="value">{{ stat_messages }}</div></div>
+</div>
+<div class="card">
+  <h2>Upcoming appointments</h2>
+  <table>
+    <thead><tr><th>Patient</th><th>Date & Time</th><th>Reason</th><th>Priority</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for a in appointments %}
+      <tr>
+        <td>{{ a.patient_name }}</td>
+        <td>{{ a.appointment_date|date:"M d, Y H:i" }}</td>
+        <td>{{ a.reason }}</td>
+        <td><span class="badge {% if a.priority == 'Emergency' %}badge-danger{% elif a.priority == 'Urgent' %}badge-warning{% else %}badge-muted{% endif %}">{{ a.priority }}</span></td>
+        <td><span class="badge badge-info">{{ a.status }}</span></td>
+      </tr>
+    {% empty %}<tr><td colspan="5" class="empty">No appointments scheduled.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

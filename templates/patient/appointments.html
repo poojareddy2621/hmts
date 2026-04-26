@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block heading %}My Appointments{% endblock %}
+{% block sidebar %}{% include "_sidebar_patient.html" %}{% endblock %}
+{% block content %}
+
+<div class="card">
+  <h2>📅 Book a new appointment online</h2>
+  {% if doctors %}
+  <form method="post" class="form" style="max-width:none">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="book">
+    <div class="row">
+      <div class="field"><label>Doctor *</label>
+        <select name="doctor_id" required>
+          <option value="">— select a doctor —</option>
+          {% for d in doctors %}
+            <option value="{{ d.id }}">{{ d.full_name }} — {{ d.specialization }}</option>
+          {% endfor %}
+        </select>
+        <small class="text-muted">Only doctors currently available are shown.</small>
+      </div>
+      <div class="field"><label>Priority</label>
+        <select name="priority">
+          <option>Normal</option>
+          <option>Urgent</option>
+          <option>Emergency</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Date & time *</label>
+        <input type="datetime-local" name="appointment_date" id="appt_dt_patient" required>
+        <small class="text-muted">Past dates are not allowed.</small></div>
+      <div class="field"><label>Reason for visit</label>
+        <input name="reason" placeholder="e.g. Follow-up, chest pain"></div>
+    </div>
+    <button class="btn" type="submit">Book appointment</button>
+  </form>
+  {% else %}
+    <div class="alert alert-warning">No doctors are currently available. Please check back later or contact reception.</div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>All my appointments</h2>
+  <table>
+    <thead><tr><th>Date</th><th>Doctor</th><th>Department</th><th>Reason</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+    {% for a in appointments %}
+      <tr {% if a.priority == 'Emergency' %}style="background:#fef2f2"{% endif %}>
+        <td>{{ a.appointment_date|date:"M d, Y H:i" }}</td>
+        <td>{{ a.doctor_name }}</td><td>{{ a.department }}</td>
+        <td>{{ a.reason|default:"—" }}</td>
+        <td><span class="badge {% if a.priority == 'Emergency' %}badge-danger{% elif a.priority == 'Urgent' %}badge-warning{% else %}badge-muted{% endif %}">{{ a.priority }}</span></td>
+        <td><span class="badge {% if a.status == 'Completed' %}badge-success{% elif a.status == 'Cancelled' %}badge-danger{% else %}badge-info{% endif %}">{{ a.status }}</span></td>
+        <td>
+          {% if a.status == 'Scheduled' or a.status == 'Checked-in' %}
+          <form method="post" style="display:inline" onsubmit="return confirm('Cancel this appointment?');">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="cancel">
+            <input type="hidden" name="appt_id" value="{{ a.id }}">
+            <button class="btn btn-sm" type="submit">Cancel</button>
+          </form>
+          {% else %}—{% endif %}
+        </td>
+      </tr>
+    {% empty %}<tr><td colspan="7" class="empty">No appointments yet — book one above.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+<script>
+  (function(){
+    function pad(n){return n<10?'0'+n:n;}
+    var d=new Date();
+    var min = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+    document.querySelectorAll('input[type=datetime-local][name=appointment_date]').forEach(function(el){
+      el.min = min;
+    });
+  })();
+</script>
+{% endblock %}

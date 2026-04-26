@@ -1,0 +1,56 @@
+{% extends "public/_base_public.html" %}
+{% block title %}Contact Us — MediCare HMTS{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="pub-container">
+    <span class="pill">Contact Us</span>
+    <h1>We're here to help — 24×7.</h1>
+    <p class="lede">Reach out for appointments, emergencies, or general enquiries. Our team responds within one business day.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="pub-container two-col">
+    <div class="contact-info">
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="contact-row"><span>📍</span><div><b>Address</b><p>12 Hospital Road, Bengaluru, Karnataka 560001, India</p></div></div>
+      <div class="contact-row"><span>📞</span><div><b>Phone</b><p>Reception: +91 80 4000 1234<br>Emergency: +91 80 4000 9999</p></div></div>
+      <div class="contact-row"><span>✉️</span><div><b>Email</b><p>care@medicare-hmts.in</p></div></div>
+      <div class="contact-row"><span>🕒</span><div><b>OPD Hours</b><p>Mon – Sat: 8:00 AM – 8:00 PM<br>Sun: 9:00 AM – 1:00 PM<br>Emergency: 24×7</p></div></div>
+    </div>
+
+    <form method="post" class="contact-form card">
+      {% csrf_token %}
+      <h3>Send us a message</h3>
+      {% if messages %}
+        {% for m in messages %}
+          <div class="alert alert-{{ m.tags|default:'info' }}" style="padding:10px 14px;border-radius:8px;margin-bottom:12px;background:#e8f5e9;color:#1b5e20;border:1px solid #a5d6a7;">{{ m }}</div>
+        {% endfor %}
+      {% endif %}
+      <p style="font-size:13px;color:#666;margin:0 0 14px;">
+        📬 Your message goes directly to our <b>Reception &amp; Admin</b> team's inbox.
+        They monitor it 24×7 and will reply to your email within one business day.
+        For emergencies, please call <b>+91 80 4000 9999</b>.
+      </p>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label>Phone (optional)</label>
+        <input type="tel" name="phone">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea name="message" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

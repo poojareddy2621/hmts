@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block heading %}Lab Tests{% endblock %}
+{% block sidebar %}{% include "_sidebar_doctor.html" %}{% endblock %}
+{% block content %}
+<div class="card-row">
+  <div class="card">
+    <h2>Request a lab test</h2>
+    <form method="post" class="form" style="max-width:none">
+      {% csrf_token %}
+      <div class="field"><label>Patient *</label>
+        <select name="patient_name" required>
+          <option value="">— select —</option>
+          {% for p in patients %}<option value="{{ p.full_name }}">{{ p.full_name }}</option>{% endfor %}
+        </select></div>
+      <div class="field"><label>Test name *</label>
+        <input name="test_name" placeholder="e.g. Complete Blood Count" required></div>
+      <div class="field"><label>Notes</label><textarea name="notes"></textarea></div>
+      <button class="btn" type="submit">Request test</button>
+      <p class="text-muted" style="font-size:0.78rem;margin-top:0.5rem">
+        ℹ️ Your request goes to the <strong>Lab Technician</strong> queue. They will mark it
+        <em>In-Progress</em> while running the test and post the result back to this record once <em>Completed</em>.
+      </p>
+    </form>
+  </div>
+  <div class="card">
+    <h2>My lab requests</h2>
+    <table>
+      <thead><tr><th>Patient</th><th>Test</th><th>Status</th><th>Result</th></tr></thead>
+      <tbody>
+      {% for l in labs %}
+        <tr>
+          <td>{{ l.patient_name }}</td><td>{{ l.test_name }}</td>
+          <td><span class="badge {% if l.status == 'Completed' %}badge-success{% elif l.status == 'In-Progress' %}badge-info{% else %}badge-warning{% endif %}">{{ l.status }}</span></td>
+          <td>{{ l.result|default:"—" }}</td>
+        </tr>
+      {% empty %}<tr><td colspan="4" class="empty">No requests yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

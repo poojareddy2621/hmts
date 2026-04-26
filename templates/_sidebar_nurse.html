@@ -1,0 +1,14 @@
+<div class="sidebar">
+  <h2>🏥 HMTS</h2><span class="role-tag">Nurse Station</span>
+  <nav>
+    <a href="{% url 'nurse_dashboard' %}">📊 Dashboard</a>
+    <a href="{% url 'nurse_patients' %}">🧑 Patient Care</a>
+    <a href="{% url 'nurse_tasks' %}">✅ Tasks & Duties</a>
+    <a href="{% url 'nurse_medication' %}">💊 Medication</a>
+    <a href="{% url 'nurse_vitals' %}">🩺 Vital Signs</a>
+    <a href="{% url 'nurse_handover' %}">📝 Shift Handover</a>
+    <a href="{% url 'nurse_messages' %}">✉️ Messages</a>
+    <a href="{% url 'profile' %}">👤 My Profile</a>
+  </nav>
+  <div class="logout"><a href="{% url 'logout' %}">🚪 Logout</a></div>
+</div>

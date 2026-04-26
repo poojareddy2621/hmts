@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load hmts_extras %}
+{% block heading %}Billing & Payments{% endblock %}
+{% block sidebar %}{% include "_sidebar_patient.html" %}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>My invoices (amounts in INR)</h2>
+  <table>
+    <thead><tr><th>Invoice</th><th>Services</th><th>Total</th><th>Paid</th><th>Status</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for b in bills %}
+      <tr>
+        <td><strong>{{ b.invoice_no }}</strong></td>
+        <td>{% for s in b.services %}<div style="font-size:0.85rem">• {{ s.name }} — {{ s.price|inr }}</div>{% endfor %}</td>
+        <td>{{ b.total_amount|inr }}</td>
+        <td>{{ b.paid_amount|inr }}</td>
+        <td><span class="badge {% if b.status == 'Paid' %}badge-success{% elif b.status == 'Overdue' %}badge-danger{% elif b.status == 'Partial' %}badge-warning{% else %}badge-muted{% endif %}">{{ b.status }}</span></td>
+        <td class="text-muted">{{ b.bill_date|date:"M d, Y" }}</td>
+      </tr>
+    {% empty %}<tr><td colspan="6" class="empty">No bills yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block heading %}Secure Messaging{% endblock %}
+{% block sidebar %}{% include "_sidebar_doctor.html" %}{% endblock %}
+{% block content %}
+<div class="card-row">
+  <div class="card">
+    <h2>📨 New message</h2>
+    <form method="post" class="form" style="max-width:none">
+      {% csrf_token %}
+      <div class="field"><label>To *</label>
+        <select name="recipient" required>
+          <option value="">— select recipient —</option>
+          {% for c in contacts %}
+            <option value="{{ c.username }}">{{ c.full_name }} ({{ c.role }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field"><label>Subject</label><input name="subject" placeholder="Optional"></div>
+      <div class="field"><label>Message *</label><textarea name="body" required rows="4"></textarea></div>
+      <button class="btn" type="submit">Send</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>📥 Inbox ({{ inbox|length }})</h2>
+    <table>
+      <thead><tr><th>From</th><th>Subject / Message</th><th>Received</th></tr></thead>
+      <tbody>
+      {% for m in inbox %}
+        <tr>
+          <td><strong>{{ m.sender_display }}</strong><br><span class="text-muted" style="font-size:0.75rem">@{{ m.sender }}</span></td>
+          <td><strong>{{ m.subject|default:"(no subject)" }}</strong><br>
+              <span class="text-muted" style="font-size:0.85rem">{{ m.body|linebreaksbr }}</span></td>
+          <td class="text-muted">{{ m.sent_at|date:"M d, Y H:i" }}</td>
+        </tr>
+      {% empty %}<tr><td colspan="3" class="empty">No messages received yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>📤 Sent ({{ sent|length }})</h2>
+  <table>
+    <thead><tr><th>To</th><th>Subject / Message</th><th>Sent</th></tr></thead>
+    <tbody>
+    {% for m in sent %}
+      <tr>
+        <td>{{ m.recipient_display }}<br><span class="text-muted" style="font-size:0.75rem">@{{ m.recipient }}</span></td>
+        <td><strong>{{ m.subject|default:"(no subject)" }}</strong><br>
+            <span class="text-muted" style="font-size:0.85rem">{{ m.body|linebreaksbr }}</span></td>
+        <td class="text-muted">{{ m.sent_at|date:"M d, Y H:i" }}</td>
+      </tr>
+    {% empty %}<tr><td colspan="3" class="empty">No sent messages.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

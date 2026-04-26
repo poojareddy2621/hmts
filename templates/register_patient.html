@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><title>HMTS — Patient Registration</title>
+{% load static %}<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head><body>
+<div class="auth-wrap">
+  <div class="auth-card" style="max-width:560px">
+    <p style="margin-bottom:.6rem"><a href="{% url 'home' %}" style="font-size:.85rem">← Back to website</a></p>
+    <h1>🏥 Patient Registration</h1>
+    <p class="subtitle">Create your patient account</p>
+
+    {% if messages %}{% for m in messages %}
+      <div class="alert alert-{{ m.tags|default:'info' }}">{{ m }}</div>
+    {% endfor %}{% endif %}
+
+    <form method="post" class="form" style="max-width:none">
+      {% csrf_token %}
+      <div class="row">
+        <div class="field"><label>Full name *</label><input name="full_name" required></div>
+        <div class="field"><label>Username *</label><input name="username" required></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Password *</label><input type="password" name="password" required></div>
+        <div class="field"><label>Age</label><input type="number" name="age" min="0" max="120"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Gender</label>
+          <select name="gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="field"><label>Blood group</label>
+          <select name="blood_group"><option value="">Unknown</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+          </select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Phone</label><input name="phone"></div>
+        <div class="field"><label>Email</label><input type="email" name="email"></div>
+      </div>
+      <div class="field"><label>Address</label><input name="address"></div>
+      <div class="field"><label>Emergency contact</label><input name="emergency_contact"></div>
+      <button class="btn" type="submit">Register</button>
+    </form>
+    <p class="switch-link">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+  </div>
+</div></body></html>

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block heading %}Nurse Station{% endblock %}
+{% block sidebar %}{% include "_sidebar_nurse.html" %}{% endblock %}
+{% block content %}
+<div class="stat-grid">
+  <div class="stat warning"><div class="label">Active tasks</div><div class="value">{{ stat_tasks }}</div></div>
+  <div class="stat info"><div class="label">Vitals (24h)</div><div class="value">{{ stat_vitals_today }}</div></div>
+  <div class="stat danger"><div class="label">Critical tasks</div><div class="value">{{ stat_critical }}</div></div>
+</div>
+{% if stat_critical %}
+<div class="alert alert-danger">⚠️ You have {{ stat_critical }} critical task(s) needing attention.</div>
+{% endif %}
+<div class="card-row">
+  <div class="card">
+    <h2>Pending tasks</h2>
+    <table>
+      <thead><tr><th>Title</th><th>Patient</th><th>Priority</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for t in tasks %}
+        <tr>
+          <td>{{ t.title }}</td><td>{{ t.patient_name|default:"—" }}</td>
+          <td><span class="badge {% if t.priority == 'Critical' %}badge-danger{% elif t.priority == 'High' %}badge-warning{% else %}badge-muted{% endif %}">{{ t.priority }}</span></td>
+          <td><span class="badge {% if t.status == 'Completed' %}badge-success{% else %}badge-info{% endif %}">{{ t.status }}</span></td>
+        </tr>
+      {% empty %}<tr><td colspan="4" class="empty">No tasks.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Recent vitals recorded</h2>
+    <table>
+      <thead><tr><th>Patient</th><th>BP</th><th>Pulse</th><th>Temp</th><th>SpO₂</th></tr></thead>
+      <tbody>
+      {% for v in vitals %}
+        <tr>
+          <td>{{ v.patient_name }}</td><td>{{ v.bp }}</td>
+          <td>{{ v.pulse }}</td><td>{{ v.temperature }}°C</td><td>{{ v.oxygen }}%</td>
+        </tr>
+      {% empty %}<tr><td colspan="5" class="empty">No vitals.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

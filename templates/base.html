@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}HMTS — Hospital Management{% endblock %}</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="app">
+    {% block sidebar %}{% endblock %}
+    <main class="main">
+      <div class="topbar">
+        <h1>{% block heading %}Dashboard{% endblock %}</h1>
+        {% if user %}
+        <a href="{% url 'profile' %}" class="user-chip" style="color:inherit">
+          <span class="avatar">{{ user.full_name|slice:":1" }}</span>
+          <div>
+            <div style="font-weight:600;font-size:0.9rem">{{ user.full_name }}</div>
+            <div style="font-size:0.75rem;color:var(--muted);text-transform:capitalize">{{ role }}</div>
+          </div>
+        </a>
+        {% endif %}
+      </div>
+
+      {% if messages %}
+        {% for m in messages %}
+          <div class="alert alert-{{ m.tags|default:'info' }}">{{ m }}</div>
+        {% endfor %}
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

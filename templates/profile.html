@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block heading %}My Profile{% endblock %}
+{% block sidebar %}{% include "_sidebar_"|add:role|add:".html" %}{% endblock %}
+{% block content %}
+<div class="card" style="max-width:600px">
+  <h2>Profile information</h2>
+  <form method="post" class="form" style="max-width:none">
+    {% csrf_token %}
+    <div class="field"><label>Full name</label><input name="full_name" value="{{ user.full_name }}" required></div>
+    <div class="field"><label>Username</label><input value="{{ user.username }}" disabled></div>
+    <div class="field"><label>Role</label><input value="{{ role|capfirst }}" disabled></div>
+    <div class="row">
+      <div class="field"><label>Email</label><input type="email" name="email" value="{{ user.email|default:'' }}"></div>
+      <div class="field"><label>Phone</label><input name="phone" value="{{ user.phone|default:'' }}"></div>
+    </div>
+    {% if role != "patient" %}
+    <div class="row">
+      <div class="field"><label>Department</label><input value="{{ user.department|default:'—' }}" disabled></div>
+      {% if role == "doctor" %}<div class="field"><label>Specialization</label>
+        <input value="{{ user.specialization|default:'—' }}" disabled></div>{% endif %}
+      {% if role == "nurse" %}<div class="field"><label>Shift</label>
+        <input value="{{ user.shift|default:'—' }}" disabled></div>{% endif %}
+    </div>
+    {% endif %}
+    <div class="field"><label>New password (optional)</label>
+      <input type="password" name="password" placeholder="Leave blank to keep current"></div>
+    <button class="btn" type="submit">Save changes</button>
+  </form>
+</div>
+{% endblock %}

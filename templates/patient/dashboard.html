@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block heading %}My Health{% endblock %}
+{% block sidebar %}{% include "_sidebar_patient.html" %}{% endblock %}
+{% block content %}
+<div class="stat-grid">
+  <div class="stat info"><div class="label">Upcoming visits</div><div class="value">{{ stat_upcoming }}</div></div>
+  <div class="stat success"><div class="label">Prescriptions</div><div class="value">{{ stat_prescriptions }}</div></div>
+  <div class="stat warning"><div class="label">Lab tests</div><div class="value">{{ stat_labs }}</div></div>
+  <div class="stat danger"><div class="label">Unpaid bills</div><div class="value">{{ stat_unpaid }}</div></div>
+</div>
+
+{% for n in notifications %}
+  <div class="alert alert-{{ n.type }}">🔔 {{ n.text }}</div>
+{% endfor %}
+
+<div class="card">
+  <h2>Upcoming appointments</h2>
+  <table>
+    <thead><tr><th>Date & Time</th><th>Doctor</th><th>Department</th><th>Reason</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for a in upcoming %}
+      <tr>
+        <td>{{ a.appointment_date|date:"M d, Y H:i" }}</td>
+        <td>{{ a.doctor_name }}</td><td>{{ a.department }}</td>
+        <td>{{ a.reason|default:"—" }}</td>
+        <td><span class="badge badge-info">{{ a.status }}</span></td>
+      </tr>
+    {% empty %}<tr><td colspan="5" class="empty">No upcoming appointments. Contact reception to book one.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

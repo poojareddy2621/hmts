@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block heading %}Appointments{% endblock %}
+{% block sidebar %}{% include "_sidebar_receptionist.html" %}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Schedule new appointment</h2>
+  <form method="post" class="form" style="max-width:none">
+    {% csrf_token %}<input type="hidden" name="action" value="create">
+    <div class="row">
+      <div class="field"><label>Patient *</label>
+        <select name="patient_id" required>
+          <option value="">— select —</option>
+          {% for p in patients %}<option value="{{ p.id }}">{{ p.full_name }}</option>{% endfor %}
+        </select></div>
+      <div class="field"><label>Doctor *</label>
+        <select name="doctor_id" required>
+          <option value="">— select —</option>
+          {% for d in doctors %}<option value="{{ d.id }}">{{ d.full_name }} — {{ d.specialization }}</option>{% endfor %}
+        </select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Date & time *</label><input type="datetime-local" name="appointment_date" required><small class="text-muted">Past dates are not allowed.</small></div>
+      <div class="field"><label>Priority</label>
+        <select name="priority"><option>Normal</option><option>Urgent</option><option>Emergency</option></select></div>
+    </div>
+    <div class="field"><label>Reason</label><input name="reason"></div>
+    <button class="btn" type="submit">Schedule</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>All appointments</h2>
+  <table>
+    <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Reason</th><th>Status</th><th>Update</th></tr></thead>
+    <tbody>
+    {% for a in appointments %}
+      <tr>
+        <td>{{ a.patient_name }}</td><td>{{ a.doctor_name }}</td>
+        <td>{{ a.appointment_date|date:"M d H:i" }}</td>
+        <td>{{ a.reason|default:"—" }}</td>
+        <td><span class="badge {% if a.status == 'Completed' %}badge-success{% elif a.status == 'Cancelled' %}badge-danger{% elif a.status == 'Checked-in' %}badge-info{% else %}badge-warning{% endif %}">{{ a.status }}</span></td>
+        <td>
+          <form method="post" style="display:flex;gap:0.25rem">{% csrf_token %}
+            <input type="hidden" name="action" value="update_status">
+            <input type="hidden" name="appt_id" value="{{ a.id }}">
+            <select name="status" style="padding:0.25rem">
+              <option>Scheduled</option><option>Checked-in</option>
+              <option>In-Progress</option><option>Completed</option><option>Cancelled</option>
+            </select>
+            <button class="btn btn-sm" type="submit">Save</button>
+          </form>
+        </td>
+      </tr>
+    {% empty %}<tr><td colspan="6" class="empty">No appointments.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+<script>
+  (function(){
+    function pad(n){return n<10?'0'+n:n;}
+    var d=new Date();
+    var min = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+    document.querySelectorAll('input[type=datetime-local][name=appointment_date]').forEach(function(el){
+      el.min = min;
+    });
+  })();
+</script>
+{% endblock %}

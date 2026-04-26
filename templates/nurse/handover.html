@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block heading %}Shift Handover{% endblock %}
+{% block sidebar %}{% include "_sidebar_nurse.html" %}{% endblock %}
+{% block content %}
+<div class="card-row">
+  <div class="card">
+    <h2>Submit handover note</h2>
+    <form method="post" class="form" style="max-width:none">
+      {% csrf_token %}
+      <div class="field"><label>To nurse</label>
+        <select name="recipient">
+          <option value="all-nurses">All nurses</option>
+          {% for n in nurses %}<option value="{{ n.username }}">{{ n.full_name }} ({{ n.shift }})</option>{% endfor %}
+        </select></div>
+      <div class="field"><label>Notes *</label>
+        <textarea name="notes" required placeholder="Patient status, pending tasks, alerts…"></textarea></div>
+      <button class="btn" type="submit">Submit</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Recent handover notes</h2>
+    {% for n in notes %}
+      <div style="padding:0.75rem 0;border-bottom:1px solid var(--border)">
+        <div style="font-size:0.85rem"><strong>{{ n.sender }}</strong> → {{ n.recipient }}
+          <span class="text-muted">· {{ n.sent_at|date:"M d H:i" }}</span></div>
+        <div style="margin-top:0.25rem">{{ n.body }}</div>
+      </div>
+    {% empty %}<p class="empty">No handover notes yet.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}
